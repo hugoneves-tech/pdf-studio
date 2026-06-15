@@ -72,6 +72,13 @@ src/
   - **Organizar (estilo Adobe):** modo "Páginas" mostra `OrganizeGrid` no centro — grelha de páginas com drag-and-drop para reordenar, adicionar página em branco, inserir PDF, rodar e apagar. A tira lateral (`Thumbnails`) passou a miniaturas de **tamanho de caixa uniforme**, scrollável, só para navegação.
   - **Editar texto avançado:** popup com tipo de letra (`Helvetica`/`Times`/`Courier` — `StandardFonts` no burn-in), tamanho e **cor de fundo** (detetada por amostragem do canvas em `sampleBg`, ou escolhida). `whiteout` usa essa cor; `text` guarda `fontFamily`/`fontSize`.
   - **Comentários visíveis:** marcador 💬 clicável sobre a marcação (`CommentMarker`) que abre um popover com a citação e o texto do comentário (independente do modo/camada).
+- **Fase 12 — Barra de modos no topo, exportações Office, desktop e deploy.**
+  - **Barra de modos horizontal** no topo (`.mode-bar`) em vez de lateral; o painel lateral mostra só os controlos do modo ativo.
+  - **Comentários inline:** o editor do comentário abre na própria página (`PageView`: `commentEditor`), com marcadores 💬 clicáveis em qualquer modo. (Substituiu o fluxo confuso anterior baseado em `prompt`/painel.)
+  - **Exportar (`ExportPanel` + `lib/exporters.ts`):** `.docx` (docx, com **quebra de página** por página, títulos, listas, tamanho de corpo), `.xlsx` (exceljs), `.pptx` (pptxgenjs), `.md`, `.txt`, `.html`. Base partilhada `extractDocLines` em `markdown.ts`. Carregados via `import()` dinâmico (chunk separado).
+  - **Editar texto avançado:** popup com tipo de letra (`StandardFonts`), tamanho e cor de fundo detetada (`sampleBg`).
+  - **Desktop (Electron):** `electron/main.cjs` + `preload.cjs`. Instalador NSIS **por-utilizador** (sem admin) + **portátil**, associação `.pdf`, abertura por argv/menu → IPC `open-pdf` → `App` cria `File` e chama `openFiles`. `vite base:'./'` para funcionar em `file://` e em GitHub Pages.
+  - **Web app:** workflow `.github/workflows/deploy.yml` publica `dist/` no GitHub Pages. Repo git próprio em `pdf-studio/` (commit inicial feito; falta `git push` para o GitHub — requer credenciais do utilizador).
 - **Fase 12 — Comentários inline, barra de modos no topo, exportação Office.**
   - **Comentários inline:** clicar 💬 cria a marcação e abre logo um editor na própria página (textarea); clicar no marcador 💬 reabre para ver/editar/apagar. Tudo em `PageView` (estado `commentEditor`); a `HighlightPanel` mantém lista/saltar/exportar.
   - **Barra de modos no topo:** `.mode-bar` horizontal (substitui a navegação lateral); só o painel ativo fica na lateral. Ícones/labels mais limpos (Organizar, Editar texto, Exportar…).

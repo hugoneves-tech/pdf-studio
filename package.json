@@ -1,7 +1,9 @@
 {
   "name": "pdf-studio",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Editor de PDF client-side (web + desktop) tipo Acrobat",
+  "author": "hugoneves-tech",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
